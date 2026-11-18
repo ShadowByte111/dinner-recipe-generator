@@ -12,7 +12,8 @@
 
     /* Фони */
     --bg-page: #ead7b0;
-    --bg-main: #B6C197;
+    --bg-main: #b6c197bb;
+    --bg-favorites: #caaaa5c3;
     --bg-section: #D5DCBC;
     --bg-card: #e7e5e5;
     --bg-footer: #dbe8d9;
@@ -111,6 +112,12 @@ img {
     grid-template-columns: 1fr;
     gap: 16px;
 }
+
+.cards a{
+    text-decoration: none;
+    color: var(--text-muted);
+}
+
 
 #generate_recipe {
     text-align: center;
@@ -308,9 +315,9 @@ img {
 #history-btn, #favourite-btn {
     margin-right: 10px; 
     padding: 10px 20px;
-    background-color: gray; /* default inactive color */
+    background-color: rgb(127, 150, 122); /* default inactive color */
     color: white;
-    border-radius: 10px;
+    border-radius: 100px;
     cursor: pointer;
     border: none;
 }
@@ -403,7 +410,7 @@ img {
 }
 
 /* Картки історії (article) */
-#recipes_history article, #recipes_favorites article {
+#recipes_history article {
     padding: 10px;
     margin-bottom: 12px;
     background-color: var(--bg-vegetarian);
@@ -414,12 +421,7 @@ img {
     justify-content: space-between;
 }
 
-#recipes_favorites article {
-    background-color: var(--bg-card);
-    border: 2px solid #e6a8a6;
-}
-
-#recipes_history img, #recipes_favorites img {
+#recipes_history img {
     padding: 10px;
     object-fit: cover;
     border-radius: 6px;
@@ -427,17 +429,17 @@ img {
     height: 200px;
 }
 
-#recipes_history h2, #recipes_favorites h2 {
+#recipes_history h2 {
     margin: 10px;
     padding: 10px;
     text-align: left;
 }
 
-#recipes_favorites h2 {
+/* #recipes_favorites h2 {
     color: var(--bg-main-btn);
-}
+} */
 
-#recipes_history h3, #recipes_favorites h3  {
+#recipes_history h3{
     margin: 0;
     text-align: center;
     font-size: var(--fs-h3);
@@ -448,7 +450,7 @@ img {
 
 
 /* Стилізація кнопки "Видалити ❌" всередині улюбленої картки */
-#recipes_favorites button {
+/* #recipes_favorites button {
     align-self: center;
     width: 50%;
     padding: 6px 16px;
@@ -466,7 +468,7 @@ img {
 #recipes_favorites button:hover {
     background-color: var(--accent-primary);
     color: white;
-}
+} */
 
 
 
@@ -478,6 +480,9 @@ footer {
     color: var(--text-muted);
     background-color: var(--bg-footer);
 }
+
+
+
 
 
 /* #frying_pan_drawing {

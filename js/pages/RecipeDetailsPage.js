@@ -6,11 +6,15 @@ function RecipeDetailsPage({ recipeId, favorites, toggleFavorite}){
         async function fetchDeatails() {
             setLoading(true);
             try {
-                const data = await fetchJson(`${API_BASE}lookup.php?i=${encodeURIComponent(recipeId)}`);
-                const meals = getMeals(data);
-                setRecipe(prepareRecipe(meals[0]));
+                //const data = await fetchJson(`${API_BASE}lookup.php?i=${encodeURIComponent(recipeId)}`);
+                //const meals = getMeals(data);
+                //setRecipe(prepareRecipe(meals[0]));
+
+                const data = await getRecipeByID(recipeId);
+                setRecipe(prepareRecipe(data));
             } catch (e) {
                 console.error(e);
+                setRecipe(null);
             } finally {
                 setLoading(false);
             }
@@ -36,12 +40,6 @@ function RecipeDetailsPage({ recipeId, favorites, toggleFavorite}){
 
     return (
         <section id="recipe-details">
-            {/* <div id="recipe-datails-back-div">
-                <a href="#/">
-                    ← До генератора
-                </a>
-            </div> */}
-
             <article>
                 <div>
                     <img id="details-img-recipe"
